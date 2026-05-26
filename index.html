@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Автошкола "ПРОдвижение" | Красноярск — обучение вождению на права</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1A2C3E;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon {
+            background: #E83C2E;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 8px 14px rgba(232, 60, 46, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #E83C2E;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1F2A40;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #E83C2E;
+        }
+
+        .btn-header {
+            background: #E83C2E;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(232, 60, 46, 0.2);
+        }
+
+        .btn-header:hover {
+            background: #c02c1f;
+            transform: scale(1.02);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #FEF9F6 0%, #FFF2EC 100%);
+            padding: 60px 0 70px;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: rgba(232, 60, 46, 0.1);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            color: #E83C2E;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0F2027;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #4a5b6e;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #E83C2E;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #E83C2E;
+            color: white;
+            padding: 14px 34px;
+            border-radius: 48px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-block;
+            box-shadow: 0 10px 18px rgba(232, 60, 46, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            border: 2px solid #E83C2E;
+            color: #E83C2E;
+            padding: 12px 32px;
+            border-radius: 48px;
+            font-weight: 700;
+            text-decoration: none;
+            background: transparent;
+            transition: 0.2s;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #E83C2E;
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+            width: 100%;
+            height: auto;
+        }
+
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5E6F8D;
+            max-width: 680px;
+            margin: 0 auto 48px;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+
+        .feature-card {
+            background: #FFFFFF;
+            padding: 32px 24px;
+            border-radius: 32px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+            transition: all 0.25s;
+            text-align: center;
+            border: 1px solid #f0eef2;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            background: #FFF0ED;
+            width: 70px;
+            height: 70px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: #E83C2E;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .courses {
+            background: #FBF9FE;
+            padding: 80px 0;
+        }
+
+        .courses-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+
+        .course-info {
+            padding: 24px;
+        }
+
+        .course-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #E83C2E;
+            margin: 16px 0;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 18px 0;
+        }
+
+        .course-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-features i {
+            color: #E83C2E;
+            width: 20px;
+        }
+
+        .instructors {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .instructor-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .instructor {
+            text-align: center;
+            max-width: 240px;
+        }
+
+        .instructor img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 12px 18px rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+        }
+
+        .testimonials {
+            background: linear-gradient(120deg, #FEF5F1, #FFF8F4);
+            padding: 80px 0;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            max-width: 380px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #FFB800;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2c3e44;
+            margin: 16px 0;
+        }
+
+        .client-name {
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        .map-cta {
+            padding: 60px 0;
+            background: #0F2027;
+            color: white;
+        }
+
+        .map-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .map-info {
+            flex: 1;
+        }
+
+        .map-info h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .address {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            align-items: center;
+        }
+
+        .map-container {
+            flex: 1;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+        }
+
+        footer {
+            background: #0b161c;
+            padding: 40px 0;
+            color: #b0c4ce;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-logo p {
+            margin-top: 10px;
+        }
+
+        .socials i {
+            font-size: 22px;
+            margin-right: 16px;
+            color: white;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .socials i:hover {
+            color: #E83C2E;
+        }
+
+        .view-all-btn {
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .btn-view-all {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #E83C2E;
+            color: #E83C2E;
+            padding: 14px 40px;
+            border-radius: 48px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-view-all:hover {
+            background: #E83C2E;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero-stats {
+                justify-content: space-between;
+            }
+            .btn-primary, .btn-outline {
+                padding: 10px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fas fa-car"></i></div>
+                <h1>Автошкола <span>ПРОдвижение</span></h1>
+            </a>
+            <ul class="nav-links">
+                <li><a href="courses.php">Курсы</a></li>
+                <li><a href="features.php">Преимущества</a></li>
+                <li><a href="instructors.php">Инструкторы</a></li>
+                <li><a href="reviews.php">Отзывы</a></li>
+                <li><a href="contacts.php">Контакты</a></li>
+            </ul>
+            <button class="btn-header" id="openModalBtn">+7 (391) 222-33-44</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Красноярск, центр города</div>
+                <h1>Стань уверенным водителем <br>с первого занятия</h1>
+                <p>Обучение на категории B и A, индивидуальный подход, современный автопарк. Официальная лицензия.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>98%</h3><span>сдают с первого раза</span></div>
+                    <div class="stat-item"><h3>15 лет</h3><span>на рынке Красноярска</span></div>
+                    <div class="stat-item"><h3>24 авто</h3><span>в автопарке</span></div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="signupNow">Записаться на курс</button>
+                    <a href="courses.php" class="btn-outline">Выбрать программу</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://avatars.mds.yandex.net/get-altay/15993332/2a00000197cb05de72decf56243433c8cd72/orig" alt="Студент за рулём автошкола Красноярск">
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас?</h2>
+            <p class="section-sub">Современные методики, адаптивный график и лучшие инструкторы в Красноярске</p>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Автотренажеры</h3><p>Занятия на симуляторах для быстрой адаптации за рулем.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-calendar-alt"></i></div><h3>Гибкий график</h3><p>Утро, день, вечер, выходные — подстроим под ваш ритм.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-car-side"></i></div><h3>Новый автопарк</h3><p>Автомобили KIA, Hyundai, Lada с автоматической и МКПП.</p></div>
+                <div class="feature-card"><div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div><h3>Маршруты ГИБДД</h3><p>Отработка реальных экзаменационных маршрутов города.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title">Наши образовательные программы</h2>
+            <p class="section-sub">Выбери категорию и формат обучения, получи права мечты</p>
+            <div class="courses-grid">
+                <!-- Категория B - Автомобиль -->
+                <div class="course-card">
+                    <div class="course-img" style="background-image: url('https://www.passion.ru/thumb/1280x720/smart/filters:quality(75)/imgs/2025/04/04/10/6777918/691878f154be188991d697dbf320e8cc8677e31e.jpg'); background-size: cover; background-position: center 30%;"></div>
+                    <div class="course-info">
+                        <h3>Категория B</h3>
+                        <p>Автомобиль (механика / автомат)</p>
+                        <div class="price">29 900 ₽</div>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> 56 часов теории</li>
+                            <li><i class="fas fa-check-circle"></i> 56 часов практики</li>
+                            <li><i class="fas fa-check-circle"></i> Учебная литература</li>
+                        </ul>
+                        <button class="btn-outline course-btn" data-course="Категория B" style="display:inline-block; margin-top: 8px;">Записаться</button>
+                    </div>
+                </div>
+                
+                <!-- Категория A - Мотоцикл -->
+                <div class="course-card">
+                    <div class="course-img" style="background-image: url('https://universalmotors.ru/motorcycles/benda/motorcycle-benda-funrider-125/1052105194729-sx1920x1080g368367.jpg'); background-size: cover; background-position: center;"></div>
+                    <div class="course-info">
+                        <h3>Категория A</h3>
+                        <p>Мотоцикл (профессионально)</p>
+                        <div class="price">24 500 ₽</div>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> 24 часа теории</li>
+                            <li><i class="fas fa-check-circle"></i> 30 часов практики</li>
+                            <li><i class="fas fa-check-circle"></i> Экипировка в подарок</li>
+                        </ul>
+                        <button class="btn-outline course-btn" data-course="Категория A">Выбрать</button>
+                    </div>
+                </div>
+                
+                <!-- Интенсив B - Экспресс обучение -->
+                <div class="course-card">
+                    <div class="course-img" style="background-image: url('https://avatars.mds.yandex.net/get-autoru-vos/5163818/293e9d94b64b9b50f8a09be3c1299fe6/584x438'); background-size: cover; background-position: center;"></div>
+                    <div class="course-info">
+                        <h3>Интенсив B</h3>
+                        <p>Экспресс за 1.5 месяца</p>
+                        <div class="price">36 900 ₽</div>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Индивидуальный график</li>
+                            <li><i class="fas fa-check-circle"></i> Подготовка к экзамену</li>
+                            <li><i class="fas fa-check-circle"></i> Скидка на страховку</li>
+                        </ul>
+                        <button class="btn-outline course-btn" data-course="Интенсив B">Узнать подробнее</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all-btn">
+                <a href="courses.php" class="btn-view-all">Смотреть все программы →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="instructors" class="instructors">
+        <div class="container">
+            <h2 class="section-title">Опытные инструкторы</h2>
+            <p class="section-sub">Наши преподаватели и мастера вождения — эксперты с большим стажем</p>
+            <div class="instructor-grid">
+                <div class="instructor">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Алексей Степанов">
+                    <h3>Алексей Степанов</h3>
+                    <p>Стаж 12 лет, эксперт по городскому вождению</p>
+                </div>
+                <div class="instructor">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Елена Власова">
+                    <h3>Елена Власова</h3>
+                    <p>Автоинструктор, психолог, деликатный подход</p>
+                </div>
+                <div class="instructor">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Дмитрий Орлов">
+                    <h3>Дмитрий Орлов</h3>
+                    <p>Мастер спорта, подготовка к экзаменам ГИБДД</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы выпускников</h2>
+            <p class="section-sub">Более 2000 довольных водителей в Красноярске</p>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Сдала экзамен в ГИБДД с первого раза! Инструктор Алексей очень спокойно объяснял сложные моменты. Спасибо автошколе!"</p>
+                    <div class="client-name">— Анна, Красноярск</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Гибкий график, удобное расположение, машины новые. Интенсив прошёл на ура, рекомендую всем друзьям!"</p>
+                    <div class="client-name">— Максим, Свердловский район</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="testimonial-text">"Отличная теория, тренажеры помогли преодолеть страх. Спасибо за профессионализм!"</p>
+                    <div class="client-name">— Екатерина, Академгородок</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="map-cta">
+        <div class="container map-wrapper">
+            <div class="map-info">
+                <h2><i class="fas fa-location-dot"></i> Наш главный офис в Красноярске</h2>
+                <div class="address"><i class="fas fa-map-pin fa-2x"></i><span>ул. Ленина, 152, ТЦ "Взлёт", 3 этаж, офис 307. (ост. "Дом быта")</span></div>
+                <div class="address"><i class="fas fa-phone-alt"></i><span>+7 (391) 222-33-44 | +7 (923) 456-78-90</span></div>
+                <div class="address"><i class="fas fa-clock"></i><span>Пн-Пт: 09:00–20:00, Сб: 10:00–16:00, Вс: выходной</span></div>
+                <button class="btn-primary" id="routeBtn" style="background: white; color:#E83C2E; margin-top: 20px; display: inline-block; border: none;">Проложить маршрут</button>
+            </div>
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=92.8524%2C56.0106&z=15&l=map&pt=92.8524,56.0106,pm2rdm" allowfullscreen="true" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-flex">
+        <div class="footer-logo">
+            <div class="logo-icon" style="background:#E83C2E;"><i class="fas fa-car"></i></div>
+            <p>© 2025 Автошкола "ПРОдвижение"<br>Лицензия № Л035-01213-24/00123456</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul style="list-style: none; margin-top: 8px;">
+                <li><a href="index.html" style="color:#b0c4ce; text-decoration: none;">Главная</a></li>
+                <li><a href="courses.php" style="color:#b0c4ce; text-decoration: none;">Курсы</a></li>
+                <li><a href="#instructors" style="color:#b0c4ce; text-decoration: none;">Инструкторы</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <p><i class="fab fa-whatsapp"></i> +7 (923) 111-22-33</p>
+            <p><i class="fab fa-telegram"></i> @avtoshkola_kras</p>
+            <div class="socials">
+                <i class="fab fa-vk"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div id="simpleModal" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000;">
+    <div style="background: white; max-width: 380px; padding: 30px; border-radius: 32px; text-align: center;">
+        <i class="fas fa-phone-alt" style="font-size: 40px; color:#E83C2E;"></i>
+        <h3 style="margin: 20px 0 10px;">Свяжитесь с нами</h3>
+        <p>Позвоните по номеру:<br><strong>+7 (391) 222-33-44</strong><br>или оставьте заявку на сайте.</p>
+        <button id="closeModal" style="background: #E83C2E; color: white; border: none; padding: 10px 28px; border-radius: 40px; margin-top: 12px; cursor: pointer;">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('simpleModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModal');
+    const signupBtn = document.getElementById('signupNow');
+    const routeBtn = document.getElementById('routeBtn');
+    
+    function showModal(courseName = null) {
+        const modalTitle = document.querySelector('#simpleModal h3');
+        const modalText = document.querySelector('#simpleModal p');
+        if (courseName) {
+            modalTitle.innerHTML = 'Запись на курс';
+            modalText.innerHTML = `Вы выбрали курс: <strong>${courseName}</strong><br>Позвоните по номеру:<br><strong>+7 (391) 222-33-44</strong><br>или оставьте заявку на сайте.`;
+        } else {
+            modalTitle.innerHTML = 'Свяжитесь с нами';
+            modalText.innerHTML = 'Позвоните по номеру:<br><strong>+7 (391) 222-33-44</strong><br>или оставьте заявку на сайте.';
+        }
+        modal.style.display = 'flex';
+    }
+    
+    function hideModal() {
+        modal.style.display = 'none';
+    }
+    
+    if (openBtn) openBtn.addEventListener('click', () => showModal());
+    if (closeModalBtn) closeModalBtn.addEventListener('click', hideModal);
+    if (signupBtn) signupBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showModal();
+    });
+    if (routeBtn) routeBtn.addEventListener('click', () => {
+        alert('📍 ул. Ленина, 152, Красноярск — ждем вас!');
+    });
+    
+    const courseBtns = document.querySelectorAll('.course-btn');
+    courseBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const courseName = btn.getAttribute('data-course') || 'выбранный курс';
+            showModal(courseName);
+        });
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) hideModal();
+    });
+</script>
+</body>
+</html>
